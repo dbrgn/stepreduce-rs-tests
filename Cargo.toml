@@ -1,0 +1,20 @@
+[package]
+name = "stepreduce-rs-tests"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+stepreduce = { package = "stepreduce-rs", path = "../stepreduce-rs" }
+
+[dev-dependencies]
+datatest-stable = "0.3"
+
+[[test]]
+name = "test_vectors"
+harness = false
+
+# Optimize dependencies in dev/test builds — regex is extremely slow without this.
+[profile.dev.package."*"]
+opt-level = 2
+[profile.test.package."*"]
+opt-level = 2
